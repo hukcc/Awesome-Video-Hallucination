@@ -34,10 +34,13 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 <!-- BEGIN RECENT PAPERS -->
 
 <details>
-<summary><b>Recently added</b> &middot; 2026-11-01 &middot; 1 paper</summary>
+<summary><b>Recently added</b> &middot; 2026-12-03 &middot; 4 papers</summary>
 
 <p>
-<a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--arp-cd--2610-19728">ARP-CD</a>
+<a href="#paper-mitigation--audio-visual-conflict--action-attribution--soda--2611-36990">SODA</a> &middot;
+<a href="#paper-analysis--context-driven-fabrication--compositional-and-factuality-hallucination--modal-polarization--2611-26972">Modal Polarization</a> &middot;
+<a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267">ActiveForager</a> &middot;
+<a href="#paper-mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728">SPOD</a>
 </p>
 
 <p><sub><a href="https://hukcc.github.io/Awesome-Video-Hallucination/?sort=added">All recent additions</a></sub></p>

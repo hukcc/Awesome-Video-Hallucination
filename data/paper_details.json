@@ -2443,7 +2443,10 @@
         "Xiaoyan Liu",
         "Zefan Xu"
       ],
-      "added": null,
+      "added": {
+        "date": "2026-12-03",
+        "commit": "28b7aa63cb60e64a4b3b1c4226f136037bdbeb29"
+      },
       "scope_review": {
         "scope": "direct",
         "reason": "Explicitly targets temporal hallucination and tests dedicated video-hallucination benchmarks. The intervention learns no parameters. Event Misordering is its primary placement, not exclusive coverage.",
@@ -2475,7 +2478,10 @@
         "Farid Boussaid",
         "Qiuhong Ke"
       ],
-      "added": null,
+      "added": {
+        "date": "2026-12-03",
+        "commit": "28b7aa63cb60e64a4b3b1c4226f136037bdbeb29"
+      },
       "scope_review": {
         "scope": "direct",
         "reason": "Dedicated factual-claim verification and hallucination mitigation qualify the method despite its broader caption-fidelity objective. Omission and factuality are distinct, and the new general caption benchmark is not admitted. Frozen audiovisual encoders do not make language-backbone LoRA training-free.",
@@ -2505,7 +2511,10 @@
         "Chen Zheng",
         "Jun Liu"
       ],
-      "added": null,
+      "added": {
+        "date": "2026-12-03",
+        "commit": "28b7aa63cb60e64a4b3b1c4226f136037bdbeb29"
+      },
       "scope_review": {
         "scope": "broader",
         "reason": "The overall objective is efficient streaming understanding, but the explicitly designed false-premise verifier and evidence gate are dedicated factuality interventions with targeted HLD controls. Retain this supported component, not a claim that all routing gains mitigate hallucination. Version 2 revises the evaluation; use its PDF, not older abstract-level performance figures.",
@@ -2533,7 +2542,10 @@
         "Yuhua Zheng",
         "Jianqiang Huang"
       ],
-      "added": null,
+      "added": {
+        "date": "2026-12-03",
+        "commit": "28b7aa63cb60e64a4b3b1c4226f136037bdbeb29"
+      },
       "scope_review": {
         "scope": "broader",
         "reason": "Retained as analysis of hallucination-intervention trade-offs. TheaterBench mixes perception, instructed commonsense, and joint reasoning; perceptual inertia can be instruction failure rather than an unsupported visual claim. MCS, MFS, and MPI are not pure hallucination rates. No standalone hallucination benchmark or new mitigation method is claimed.",
