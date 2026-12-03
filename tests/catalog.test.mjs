@@ -9,8 +9,8 @@ const papers = groupPapers(data.entries, metadata.papers);
 const select = filters => filterPapers(papers, filters);
 
 test('all contributions survive paper-level grouping', () => {
-  assert.equal(papers.length, 76);
-  assert.equal(data.entries.length, 91);
+  assert.equal(papers.length, 80);
+  assert.equal(data.entries.length, 95);
   assert.equal(papers.reduce((n, p) => n + p.entries.length, 0), data.entry_count);
   assert.equal(new Set(data.entries.map(e => e.id)).size, data.entry_count);
 });
@@ -28,7 +28,7 @@ test('every paper has a concise, sourced, reviewed summary and controlled task t
     if (paper.arxiv_id) {
       const source = new URL(d.source_url);
       assert.equal(source.origin, 'https://arxiv.org');
-      const match = source.pathname.match(/^\/(?:abs|html)\/(\d{4}\.\d{4,5})v\d+$/);
+      const match = source.pathname.match(/^\/(?:abs|html|pdf)\/(\d{4}\.\d{4,5})v\d+$/);
       assert.equal(match?.[1], paper.arxiv_id);
     } else {
       assert.ok([paper.paper_url, paper.paper_url + '.pdf'].includes(d.source_url));
@@ -140,7 +140,7 @@ test('sorting is chronological, stable, and does not mutate the input', () => {
   const old = sortPapers(papers, 'oldest');
   const recent = sortPapers(papers, 'newest');
   assert.equal(old[0].key, '2303.02961');
-  assert.equal(recent[0].key, '2610.19728');
+  assert.equal(recent[0].key, '2611.36990');
   assert.deepEqual(papers.map(p => p.key), snapshot);
   const titles = sortPapers(papers, 'title').map(p => p.title);
   assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })));
@@ -148,8 +148,9 @@ test('sorting is chronological, stable, and does not mutate the input', () => {
 
 test('recently added uses repository history, not publication date', () => {
   const results = sortPapers(papers, 'added');
-  assert.equal(results[0].detail.added.date, '2026-11-01');
-  assert.equal(results[0].key, '2610.19728');
+  assert.deepEqual(new Set(results.slice(0, 4).map(p => p.key)),
+    new Set(['2611.04728', '2611.36990', '2611.24267', '2611.26972']));
+  assert.equal(results[0].detail.added.date, metadata.papers['2611.36990'].added.date);
   const a = { ...papers[0], key: 'old-recent', detail: { published_on: '2020-01', added: { date: '2026-10-01' } } };
   const b = { ...papers[0], key: 'new-earlier', detail: { published_on: '2026-09', added: { date: '2026-09-01' } } };
   const unknown = { ...a, key: 'unknown', detail: { published_on: '2026-10' } };

@@ -22,7 +22,7 @@ def render(data, metadata):
              'Paper-level editorial scope assessment, not a quality ranking. '
              'The separate [benchmark audit](BENCHMARK_REVIEW.md) applies the stricter contribution-level '
              'inclusion rule and records removed, narrowed, and reclassified entries. '
-             'The [53-method audit](METHOD_REVIEW.md) independently records interventions, evaluation limits, '
+             f'The [{data["mitigation_count"]}-method audit](METHOD_REVIEW.md) independently records interventions, evaluation limits, '
              'training requirements, and 11 proposed moves awaiting approval. '
              'Original-survey contributions and accepted community contributions are protected from scope-driven removal.', '',
              f'Coverage: **{len(groups)} papers / {len(data["entries"])} contributions**. '

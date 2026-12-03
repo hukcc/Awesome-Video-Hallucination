@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from generate_benchmark_review import render
 from generate_readme import resource_badge
+from check_remote_sources import collect_urls
 
 
 class BenchmarkReviewTests(unittest.TestCase):
@@ -62,6 +63,19 @@ class BenchmarkReviewTests(unittest.TestCase):
         digest = hashlib.sha256(json.dumps(sorted(preserved, key=lambda e: e['id']), sort_keys=True).encode()).hexdigest()
         self.assertEqual(digest, self.audit['unchanged_contributions_sha256'])
         self.assertEqual(Counter(e['type'] for e in preserved), dict(mitigation=53, analysis=1))
+
+    def test_new_candidate_decisions_preserve_contribution_boundaries_and_sources(self):
+        candidates = self.audit['candidate_reviews']
+        urls = collect_urls({'entries': []}, {'papers': {}}, '', benchmark_review=self.audit)
+        for record in candidates:
+            self.assertFalse(any(e['arxiv_id'] == record['arxiv_id'] and e['type'] == 'benchmark'
+                                 for e in self.entries))
+            self.assertIn('Abstract', record['inspected_sections'])
+            self.assertIn('Introduction', record['inspected_sections'])
+            self.assertTrue(record['protocol'] and record['rationale'])
+            self.assertIn(record['source_url'], urls)
+        self.assertEqual([e['type'] for e in self.entries if e['arxiv_id'] == '2611.26972'], ['analysis'])
+        self.assertEqual([e['type'] for e in self.entries if e['arxiv_id'] == '2611.36990'], ['mitigation'])
 
     def test_removed_resources_and_orphaned_paper_metadata_are_archived(self):
         report = render(self.audit)

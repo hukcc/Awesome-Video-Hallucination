@@ -1,8 +1,8 @@
 # Method Scope Audit
 
-Reviewed **2026-11-01**. All **53 method contributions** received official abstract, introduction, and relevant method/evaluation review. Sources are pinned arXiv versions or the official IJCAI PDF. This is a relevance, intervention, and evaluation-evidence audit, not experimental replication or a claim that every appendix was read.
+Initial review **2026-11-01**; register updated **2026-12-02**. All **56 method contributions** received official abstract, introduction, and relevant method/evaluation review. Sources are pinned arXiv versions or the official IJCAI PDF. This is a relevance, intervention, and evaluation-evidence audit, not experimental replication or a claim that every appendix was read.
 
-Outcome: **42 retained** (including a method-name correction and 3 original-survey preservation decisions) and **11 proposed moves to related work, awaiting human approval**. No method has been removed. All existing training-free flags agree with the inspected sources. Paper URLs, resource badges, stable identifiers, and sibling benchmark decisions are preserved.
+Outcome: **45 retained** (including a method-name correction and 3 original-survey preservation decisions) and **11 proposed moves to related work, awaiting human approval**. No method has been removed. All existing training-free flags agree with the inspected sources. Paper URLs, resource badges, stable identifiers, and sibling benchmark decisions are preserved.
 
 ## Scope Rule
 
@@ -231,6 +231,19 @@ Each entry records the inspected sections, intervention, actual evaluation, trai
 - **Inspected:** [Abstract; Introduction; Sections 4.3, 5.1, and 5.2](https://arxiv.org/html/2602.17768v1).
 
 ### Retained Methods
+
+<a id="method-mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267"></a>
+
+#### ActiveForager
+
+[Look Closer, Look Back, or Wait for Agentic Streaming Video Understanding](https://arxiv.org/abs/2611.24267) ([catalog entry](../README.md#paper-mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267)). **Training-free: No.**
+
+- **Intervention:** A shared-weight verifier inspects historical clips in a separate context and returns Found/None evidence cards. Evidence gating and stream-decoupled attention prevent unsupported history from contaminating recent-frame reasoning. SFT and TUPO reinforcement learning train LoRA parameters and tool routing.
+- **Evaluation:** OVO-Bench HLD measures false-premise rejection, with evidence-gating/attention ablations and verifier diagnostics (185/186 negatives rejected). Broader OVO-Bench, StreamingBench, and Video-Holmes accuracies are not hallucination incidence rates.
+- **Assessment:** The overall objective is efficient streaming understanding, but the explicitly designed false-premise verifier and evidence gate are dedicated factuality interventions with targeted HLD controls. Retain this supported component, not a claim that all routing gains mitigate hallucination. Version 2 revises the evaluation; use its PDF, not older abstract-level performance figures.
+- **Inspected:** [Abstract; Introduction; Sections 4.2-4.4 and 5.1-5.4; Appendix A (Table 5) and B.5-B.6 (Tables 8-9)](https://arxiv.org/pdf/2611.24267v2).
+
+- **Review date:** 2026-12-02.
 
 <a id="method-mitigation--context-driven-fabrication--scene-event-hallucination--arp-cd--2610-19728"></a>
 
@@ -484,6 +497,32 @@ Each entry records the inspected sections, intervention, actual evaluation, trai
 - **Evaluation:** Vript-HAL captions and EventHallusion QA; Video-MME and Video-MMMU are separate capability-preservation tests.
 - **Assessment:** Explicitly minimizes video-response hallucinations through generation-time response selection.
 - **Inspected:** [Abstract; Introduction; Sections 3.3 and 4.1](https://arxiv.org/html/2512.18671v1).
+
+<a id="method-mitigation--audio-visual-conflict--action-attribution--soda--2611-36990"></a>
+
+#### SODA
+
+[Self-Supervised On-Policy Distillation for Omni-Modal Video Captioning](https://arxiv.org/abs/2611.36990) ([catalog entry](../README.md#paper-mitigation--audio-visual-conflict--action-attribution--soda--2611-36990)). **Training-free: No.**
+
+- **Intervention:** A caption QA stream verifies drafted claims; a video QA stream finds omissions. A higher-input-budget teacher rewrites captions, and token-level KL distillation updates student language-backbone LoRA parameters.
+- **Evaluation:** VideoHallucer paired accuracy improves from 44.8 to 51.5. VCapsBench-Omni reports separate accuracy, coverage, and inconsistency; inconsistency rises from 29.7 to 30.3, so caption hallucination does not improve uniformly.
+- **Assessment:** Dedicated factual-claim verification and hallucination mitigation qualify the method despite its broader caption-fidelity objective. Omission and factuality are distinct, and the new general caption benchmark is not admitted. Frozen audiovisual encoders do not make language-backbone LoRA training-free.
+- **Inspected:** [Abstract; Introduction; Sections 3.1-3.3 and 4.1-4.3](https://arxiv.org/pdf/2611.36990v1).
+
+- **Review date:** 2026-12-02.
+
+<a id="method-mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728"></a>
+
+#### SPOD
+
+[SPOD: Recovering Suppressed Temporal Evidence in Video-LLMs via Single-Pass Orthogonal Decomposition](https://arxiv.org/abs/2611.04728) ([catalog entry](../README.md#paper-mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728)). **Training-free: Yes.**
+
+- **Intervention:** Frame Distinctiveness Analysis weights salient frames; Temporal Delta Subspace decomposes hidden states into temporal, prior, and residual components and analytically rescales them in one forward pass.
+- **Evaluation:** VidHalluc temporal/scene-transition QA, EventHallusion, and general VideoMMMU evaluation across several VideoLLM backbones. These task accuracies do not establish a universal free-form hallucination rate.
+- **Assessment:** Explicitly targets temporal hallucination and tests dedicated video-hallucination benchmarks. The intervention learns no parameters. Event Misordering is its primary placement, not exclusive coverage.
+- **Inspected:** [Abstract; Introduction; Sections 4.1-4.4 and 5.1-5.2](https://arxiv.org/pdf/2611.04728v1).
+
+- **Review date:** 2026-12-02.
 
 <a id="method-mitigation--context-driven-fabrication--both-object-action-scene-event--stear--2604-03045"></a>
 

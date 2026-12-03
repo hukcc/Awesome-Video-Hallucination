@@ -75,6 +75,18 @@ def render(audit):
             evidence = f'[{row["inspected_sections"]}]({row["source_url"]})'
             lines.append(f'| {label} | {reason} | {protocol}<br>{evidence} |')
         lines.append('')
+    if audit.get('candidate_reviews'):
+        lines += ['## Subsequent Candidate Reviews', '',
+                  'These candidates were not previously cataloged benchmarks. Their decisions do not alter '
+                  'the historical audit or preservation snapshots above. A retained analysis or method is '
+                  'independent of benchmark admission.', '',
+                  '| Candidate | Reviewed / Decision | Task, Scope, and Inspected Evidence |',
+                  '| --- | --- | --- |']
+        for row in audit['candidate_reviews']:
+            evidence = f'[{row["inspected_sections"]}]({row["source_url"]})'
+            assessment = f'{row["protocol"]}<br>{row["rationale"]}'.replace('|', '\\|')
+            lines.append(f'| {row["name"]} | {row["reviewed_on"]}<br>{row["decision"]} | {assessment}<br>{evidence} |')
+        lines.append('')
     lines += ['## Archived Resources', '',
               'Original paper identities and resource badges for removed benchmark contributions are retained below. '
               'They are provenance, not active benchmark recommendations. Resources may serve a whole paper, not only '

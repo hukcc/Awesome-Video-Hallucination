@@ -1,12 +1,12 @@
 # Awesome-Video-Hallucination [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-[![arXiv](https://img.shields.io/badge/arXiv-2604.12944-b31b1b.svg)](https://arxiv.org/abs/2604.12944) [![ACL 2026 Findings](https://img.shields.io/badge/ACL%202026-Findings-2ea44f)](https://arxiv.org/abs/2604.12944) [![Entries](https://img.shields.io/badge/Entries-91-blue.svg)](#evaluation-benchmarks) [![Auto arXiv Update](https://img.shields.io/badge/arXiv%20Update-Monthly-blueviolet.svg)](#latest-updates) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Last Commit](https://img.shields.io/github/last-commit/hukcc/Awesome-Video-Hallucination)](https://github.com/hukcc/Awesome-Video-Hallucination/commits/main)
+[![arXiv](https://img.shields.io/badge/arXiv-2604.12944-b31b1b.svg)](https://arxiv.org/abs/2604.12944) [![ACL 2026 Findings](https://img.shields.io/badge/ACL%202026-Findings-2ea44f)](https://arxiv.org/abs/2604.12944) [![Entries](https://img.shields.io/badge/Entries-95-blue.svg)](#evaluation-benchmarks) [![Auto arXiv Update](https://img.shields.io/badge/arXiv%20Update-Monthly-blueviolet.svg)](#latest-updates) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Last Commit](https://img.shields.io/github/last-commit/hukcc/Awesome-Video-Hallucination)](https://github.com/hukcc/Awesome-Video-Hallucination/commits/main)
 
-A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs)**, covering **36 benchmarks**, **53 mitigation methods**, and **2 evaluation analyses**. The 91 entries represent 76 distinct papers. Updated monthly.
+A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs)**, covering **36 benchmarks**, **56 mitigation methods**, and **3 evaluation analyses**. The 95 entries represent 80 distinct papers. Updated monthly.
 
 > 📄 **Survey Paper**: *[Distorted or Fabricated? A Survey on Hallucination in Video LLMs](https://arxiv.org/abs/2604.12944)*
 
-> 🔎 **Interactive Browser**: [Browse 76 papers](https://hukcc.github.io/Awesome-Video-Hallucination/)
+> 🔎 **Interactive Browser**: [Browse 80 papers](https://hukcc.github.io/Awesome-Video-Hallucination/)
 
 ![Framework overview](imgs/teaser.png)
 
@@ -15,14 +15,16 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 - [Find Your Papers](#find-your-papers)
 - [Taxonomy of Video Hallucinations](#taxonomy-of-video-hallucinations)
 - [Evaluation Benchmarks](#evaluation-benchmarks) — 36 benchmarks
-- [Mitigation Strategies](#mitigation-strategies) — 53 methods
-- [Evaluation Analyses](#evaluation-analyses) — 2 analyses
+- [Mitigation Strategies](#mitigation-strategies) — 56 methods
+- [Evaluation Analyses](#evaluation-analyses) — 3 analyses
 - [Citation](#citation)
 - [Contributing](#contributing)
 
 ---
 
 ## Latest Updates
+
+- **[2026/12]** Added 3 hallucination mitigation papers and 1 evaluation analysis.
 
 - **[2026/11]** Added 1 hallucination mitigation paper.
 - **[2026/10]** Added 7 papers, introduced evaluation analyses, and updated the taxonomy.
@@ -57,12 +59,13 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 #### Browse by Task
 
 <details>
-<summary><b>Task index</b> &middot; 9 topics &middot; 76 papers</summary>
+<summary><b>Task index</b> &middot; 9 topics &middot; 80 papers</summary>
 
 <details>
-<summary><b>Audio-Visual Understanding</b> (8 papers)</summary>
+<summary><b>Audio-Visual Understanding</b> (9 papers)</summary>
 
 <p>
+<a href="#paper-mitigation--audio-visual-conflict--action-attribution--soda--2611-36990">SODA</a> &middot;
 <a href="#paper-benchmark--audio-visual-conflict--action-attribution--audio-hallucination-qa--2604-23860">Audio Hallucination QA</a> &middot;
 <a href="#paper-benchmark--referential-inconsistency--character-conflation--egoillusion--egoillusion-benchmarking-hallucinations-in-egocentric-video-understanding">EGOILLUSION</a> &middot;
 <a href="#paper-mitigation--audio-visual-conflict--action-attribution--avcd--2505-20862">AVCD</a> &middot;
@@ -76,9 +79,10 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 </details>
 
 <details>
-<summary><b>Hallucination Detection</b> (24 papers)</summary>
+<summary><b>Hallucination Detection</b> (25 papers)</summary>
 
 <p>
+<a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267">ActiveForager</a> &middot;
 <a href="#paper-analysis--context-driven-fabrication--compositional-and-factuality-hallucination--beneath-the-scores--2609-28991">Beneath the Scores</a> &middot;
 <a href="#paper-benchmark--context-driven-fabrication--scene-event-hallucination--vidomni-bench--2609-21521">VidOmni-Bench</a> &middot;
 <a href="#paper-benchmark--context-driven-fabrication--compositional-and-factuality-hallucination--vhd--2609-13288">VHD</a> / <a href="#paper-mitigation--context-driven-fabrication--compositional-and-factuality-hallucination--trace-rc--2609-13288">TRACE-RC</a> &middot;
@@ -141,9 +145,10 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 </details>
 
 <details>
-<summary><b>Temporal Grounding</b> (7 papers)</summary>
+<summary><b>Temporal Grounding</b> (8 papers)</summary>
 
 <p>
+<a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267">ActiveForager</a> &middot;
 <a href="#paper-mitigation--spatiotemporal-dynamics--duration-distortion--video-twg--2602-18702">Video-TwG</a> &middot;
 <a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--graphthinker--2602-17555">GraphThinker</a> &middot;
 <a href="#paper-mitigation--context-driven-fabrication--object-action-hallucination--stvg-r1--2602-11730">STVG-R1</a> &middot;
@@ -156,9 +161,10 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 </details>
 
 <details>
-<summary><b>Video Captioning</b> (16 papers)</summary>
+<summary><b>Video Captioning</b> (17 papers)</summary>
 
 <p>
+<a href="#paper-mitigation--audio-visual-conflict--action-attribution--soda--2611-36990">SODA</a> &middot;
 <a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--arp-cd--2610-19728">ARP-CD</a> &middot;
 <a href="#paper-mitigation--context-driven-fabrication--object-action-hallucination--gm-dpo--2609-36628">GM-DPO</a> &middot;
 <a href="#paper-benchmark--context-driven-fabrication--scene-event-hallucination--vidomni-bench--2609-21521">VidOmni-Bench</a> &middot;
@@ -180,9 +186,13 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 </details>
 
 <details>
-<summary><b>Video QA</b> (39 papers)</summary>
+<summary><b>Video QA</b> (43 papers)</summary>
 
 <p>
+<a href="#paper-mitigation--audio-visual-conflict--action-attribution--soda--2611-36990">SODA</a> &middot;
+<a href="#paper-analysis--context-driven-fabrication--compositional-and-factuality-hallucination--modal-polarization--2611-26972">Modal Polarization</a> &middot;
+<a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267">ActiveForager</a> &middot;
+<a href="#paper-mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728">SPOD</a> &middot;
 <a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--arp-cd--2610-19728">ARP-CD</a> &middot;
 <a href="#paper-analysis--context-driven-fabrication--compositional-and-factuality-hallucination--beneath-the-scores--2609-28991">Beneath the Scores</a> &middot;
 <a href="#paper-benchmark--context-driven-fabrication--compositional-and-factuality-hallucination--vhd--2609-13288">VHD</a> / <a href="#paper-mitigation--context-driven-fabrication--compositional-and-factuality-hallucination--trace-rc--2609-13288">TRACE-RC</a> &middot;
@@ -227,9 +237,11 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 </details>
 
 <details>
-<summary><b>Video Reasoning</b> (25 papers)</summary>
+<summary><b>Video Reasoning</b> (27 papers)</summary>
 
 <p>
+<a href="#paper-analysis--context-driven-fabrication--compositional-and-factuality-hallucination--modal-polarization--2611-26972">Modal Polarization</a> &middot;
+<a href="#paper-mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728">SPOD</a> &middot;
 <a href="#paper-analysis--context-driven-fabrication--compositional-and-factuality-hallucination--beneath-the-scores--2609-28991">Beneath the Scores</a> &middot;
 <a href="#paper-mitigation--referential-inconsistency--character-conflation--strand-trajectory-reasoning--2609-29607">STRAND (Trajectory Reasoning)</a> &middot;
 <a href="#paper-mitigation--context-driven-fabrication--scene-event-hallucination--vader--2608-08622">VADER</a> &middot;
@@ -297,7 +309,7 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 ## Taxonomy of Video Hallucinations
 
 <details>
-<summary><b>View the full taxonomy tree</b> (91 contributions)</summary>
+<summary><b>View the full taxonomy tree</b> (95 contributions)</summary>
 
 <p align="center">
     <a href="imgs/fig2_taxonomy.png"><img src="imgs/fig2_taxonomy.png" width="96%" alt="Mechanism-driven taxonomy of Vid-LLM hallucinations" /></a>
@@ -793,7 +805,7 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 ### 🔵 Spatiotemporal Dynamics Mitigation (Dynamic Distortion)
 
 <details open>
-<summary><b>Event Misordering</b> (6 entries)</summary>
+<summary><b>Event Misordering</b> (7 entries)</summary>
 
 <table width="100%">
   <thead>
@@ -806,6 +818,14 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td align="left"><a id="paper-mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728"></a><b><a href="https://arxiv.org/abs/2611.04728">SPOD: Recovering Suppressed Temporal Evidence in Video-LLMs via Single-Pass Orthogonal Decomposition</a></b><br>
+        <sub>Reweights temporal and prior hidden-state components using frame distinctiveness and inter-frame differences to mitigate temporal hallucinations without training.</sub></td>
+      <td align="center"><b>SPOD</b></td>
+      <td align="center">ACM MM 2026<br><sub>11/2026</sub></td>
+      <td align="center"><span title="Training-free: Yes">✔︎</span></td>
+      <td align="center"><a href="https://github.com/VioAgnes/SPOD"><img src="https://img.shields.io/badge/Code-Link-blue?logo=github" alt="code" title="Code" /></a></td>
+    </tr>
     <tr>
       <td align="left"><a id="paper-mitigation--spatiotemporal-dynamics--event-misordering--ppv--2606-23061"></a><b><a href="https://arxiv.org/abs/2606.23061">MotionHalluc: Diagnosing Kinematic Hallucinations in Fine-Grained Motion Reasoning</a></b><br>
         <sub>Injects measured physical-motion evidence into video reasoning to check kinematic claims, without training or modifying the underlying video model.</sub><br>
@@ -1143,7 +1163,7 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 </details>
 
 <details open>
-<summary><b>Scene-Event Hallucination</b> (11 entries)</summary>
+<summary><b>Scene-Event Hallucination</b> (12 entries)</summary>
 
 <table width="100%">
   <thead>
@@ -1156,6 +1176,14 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td align="left"><a id="paper-mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267"></a><b><a href="https://arxiv.org/abs/2611.24267">Look Closer, Look Back, or Wait for Agentic Streaming Video Understanding</a></b><br>
+        <sub>Verifies retrieved history in isolation and gates unsupported evidence with decoupled attention to curb false-premise hallucinations in trained streaming agents.</sub></td>
+      <td align="center"><b>ActiveForager</b></td>
+      <td align="center">arXiv 2026<br><sub>11/2026</sub></td>
+      <td align="center"><span title="Training-free: No">✘</span></td>
+      <td align="center"><a href="https://github.com/TiezMind/ActiveForager"><img src="https://img.shields.io/badge/Code-Link-blue?logo=github" alt="code" title="Code" /></a></td>
+    </tr>
     <tr>
       <td align="left"><a id="paper-mitigation--context-driven-fabrication--scene-event-hallucination--arp-cd--2610-19728"></a><b><a href="https://arxiv.org/abs/2610.19728">Mitigating Video Hallucinations via Attention-Guided Representation Perturbation</a></b><br>
         <sub>Constructs attention-suppressed visual representations as contrastive decoding negatives to reduce unsupported video responses without updating model parameters.</sub></td>
@@ -1375,7 +1403,7 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
 ### 🟣 Audio-Visual Conflict Mitigation (Content Fabrication)
 
 <details open>
-<summary><b>Action Attribution</b> (3 entries)</summary>
+<summary><b>Action Attribution</b> (4 entries)</summary>
 
 <table width="100%">
   <thead>
@@ -1388,6 +1416,14 @@ A curated paper list on **hallucination in Video Large Language Models (Vid-LLMs
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td align="left"><a id="paper-mitigation--audio-visual-conflict--action-attribution--soda--2611-36990"></a><b><a href="https://arxiv.org/abs/2611.36990">Self-Supervised On-Policy Distillation for Omni-Modal Video Captioning</a></b><br>
+        <sub>Audits caption claims and omitted audiovisual content through dual QA streams, then distills revised teacher captions into a trained student.</sub></td>
+      <td align="center"><b>SODA</b></td>
+      <td align="center">EMNLP 2026<br><sub>11/2026</sub></td>
+      <td align="center"><span title="Training-free: No">✘</span></td>
+      <td align="center"><a href="https://github.com/Tencent-Hunyuan/SODA"><img src="https://img.shields.io/badge/Code-Link-blue?logo=github" alt="code" title="Code" /></a></td>
+    </tr>
     <tr>
       <td align="left"><a id="paper-mitigation--audio-visual-conflict--action-attribution--avcd--2505-20862"></a><b><a href="https://arxiv.org/abs/2505.20862">AVCD: Mitigating Hallucinations in Audio-Visual Large Language Models through Contrastive Decoding</a></b><br>
         <sub>Uses modality-aware masking and confidence-guided contrastive decoding to suppress hallucinations across audio, video, and language without training.</sub></td>
@@ -1457,7 +1493,7 @@ Studies of evaluation validity and hallucination mechanisms without a standalone
 ### Context-Driven Fabrication Analyses (Content Fabrication)
 
 <details open>
-<summary><b>Compositional and Factuality Hallucination</b> (2 entries)</summary>
+<summary><b>Compositional and Factuality Hallucination</b> (3 entries)</summary>
 
 <table width="100%">
   <thead>
@@ -1469,6 +1505,13 @@ Studies of evaluation validity and hallucination mechanisms without a standalone
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td align="left"><a id="paper-analysis--context-driven-fabrication--compositional-and-factuality-hallucination--modal-polarization--2611-26972"></a><b><a href="https://arxiv.org/abs/2611.26972">When Perception Collides with Priors: Diagnosing Modal Polarization in Video Understanding Models</a></b><br>
+        <sub>Studies how hallucination interventions trade visual grounding against instructed common-sense reasoning in counterintuitive video question answering.</sub></td>
+      <td align="center"><b>Modal Polarization</b></td>
+      <td align="center">arXiv 2026<br><sub>11/2026</sub></td>
+      <td align="center">-</td>
+    </tr>
     <tr>
       <td align="left"><a id="paper-analysis--context-driven-fabrication--compositional-and-factuality-hallucination--beneath-the-scores--2609-28991"></a><b><a href="https://arxiv.org/abs/2609.28991">Beneath the Scores: Rethinking Hallucination Evaluation for Video Understanding Models</a></b><br>
         <sub>Intervenes separately on video-agent grounding, observation, and reasoning to test whether benchmark scores predict downstream hallucination risk.</sub></td>
@@ -1519,8 +1562,8 @@ If this repository or survey helps your work, please cite:
 
 Resource gaps tracked in [`data/papers.json`](data/papers.json):
 
-- Add official code links for **43** entries. Browse: [missing code](https://hukcc.github.io/Awesome-Video-Hallucination/?resource=missing-code)
-- Add official project pages for **75** entries. Browse: [missing project pages](https://hukcc.github.io/Awesome-Video-Hallucination/?resource=missing-project)
+- Add official code links for **44** entries. Browse: [missing code](https://hukcc.github.io/Awesome-Video-Hallucination/?resource=missing-code)
+- Add official project pages for **79** entries. Browse: [missing project pages](https://hukcc.github.io/Awesome-Video-Hallucination/?resource=missing-project)
 - Add official dataset or leaderboard links when available.
 
 <details>

@@ -84,6 +84,8 @@ def collect_urls(data, metadata, readme, benchmark_review=None, method_review=No
         for kind, url in [('paper', original['paper_url']), *original['resources'].items()]:
             if url:
                 owners[canonical_url(url)].add(f'{original["name"]}: original {kind}')
+    for record in (benchmark_review or {}).get('candidate_reviews', []):
+        owners[canonical_url(record['source_url'])].add(f'{record["name"]}: benchmark candidate evidence')
     for record in (method_review or {}).get('records', []):
         owners[canonical_url(record['source_url'])].add(f'{record["listed_name"]}: method evidence')
     doc = Document()

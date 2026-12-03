@@ -1,9 +1,9 @@
 {
   "description": "Curated contribution records shared by the README, paper browser, and taxonomy tree. Description sources are recorded in data/paper_details.json.",
-  "entry_count": 91,
+  "entry_count": 95,
   "benchmark_count": 36,
-  "mitigation_count": 53,
-  "analysis_count": 2,
+  "mitigation_count": 56,
+  "analysis_count": 3,
   "entries": [
     {
       "id": "benchmark--context-driven-fabrication--object-action-hallucination--gameplayqa--2603-24329",
@@ -2219,6 +2219,107 @@
       "resources": {
         "project": "https://roadsocial.github.io/",
         "code": "https://github.com/roadsocial/roadsocial",
+        "dataset": null,
+        "leaderboard": null
+      }
+    },
+    {
+      "title": "SPOD: Recovering Suppressed Temporal Evidence in Video-LLMs via Single-Pass Orthogonal Decomposition",
+      "type": "mitigation",
+      "category": "Spatiotemporal Dynamics",
+      "mechanism": "Dynamic Distortion",
+      "subtype": "Event Misordering",
+      "name": "SPOD",
+      "description": "Reweights temporal and prior hidden-state components using frame distinctiveness and inter-frame differences to mitigate temporal hallucinations without training.",
+      "venue": "ACM MM 2026",
+      "id": "mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728",
+      "paper_url": "https://arxiv.org/abs/2611.04728",
+      "arxiv_id": "2611.04728",
+      "date": "11/2026",
+      "year": 2026,
+      "training_free": "✔︎",
+      "resources": {
+        "project": null,
+        "code": "https://github.com/VioAgnes/SPOD",
+        "dataset": null,
+        "leaderboard": null
+      },
+      "routes": [
+        "Decoding",
+        "Grounding"
+      ]
+    },
+    {
+      "title": "Self-Supervised On-Policy Distillation for Omni-Modal Video Captioning",
+      "type": "mitigation",
+      "category": "Audio-Visual Conflict",
+      "mechanism": "Content Fabrication",
+      "subtype": "Action Attribution",
+      "name": "SODA",
+      "description": "Audits caption claims and omitted audiovisual content through dual QA streams, then distills revised teacher captions into a trained student.",
+      "venue": "EMNLP 2026",
+      "id": "mitigation--audio-visual-conflict--action-attribution--soda--2611-36990",
+      "paper_url": "https://arxiv.org/abs/2611.36990",
+      "arxiv_id": "2611.36990",
+      "date": "11/2026",
+      "year": 2026,
+      "training_free": "✘",
+      "resources": {
+        "project": null,
+        "code": "https://github.com/Tencent-Hunyuan/SODA",
+        "dataset": null,
+        "leaderboard": null
+      },
+      "routes": [
+        "Training",
+        "Verification"
+      ]
+    },
+    {
+      "title": "Look Closer, Look Back, or Wait for Agentic Streaming Video Understanding",
+      "type": "mitigation",
+      "category": "Context-Driven Fabrication",
+      "mechanism": "Content Fabrication",
+      "subtype": "Scene-Event Hallucination",
+      "name": "ActiveForager",
+      "description": "Verifies retrieved history in isolation and gates unsupported evidence with decoupled attention to curb false-premise hallucinations in trained streaming agents.",
+      "venue": "arXiv 2026",
+      "id": "mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267",
+      "paper_url": "https://arxiv.org/abs/2611.24267",
+      "arxiv_id": "2611.24267",
+      "date": "11/2026",
+      "year": 2026,
+      "training_free": "✘",
+      "resources": {
+        "project": null,
+        "code": "https://github.com/TiezMind/ActiveForager",
+        "dataset": null,
+        "leaderboard": null
+      },
+      "routes": [
+        "Training",
+        "Grounding",
+        "Verification"
+      ]
+    },
+    {
+      "title": "When Perception Collides with Priors: Diagnosing Modal Polarization in Video Understanding Models",
+      "type": "analysis",
+      "category": "Context-Driven Fabrication",
+      "mechanism": "Content Fabrication",
+      "subtype": "Compositional and Factuality Hallucination",
+      "name": "Modal Polarization",
+      "description": "Studies how hallucination interventions trade visual grounding against instructed common-sense reasoning in counterintuitive video question answering.",
+      "venue": "arXiv 2026",
+      "id": "analysis--context-driven-fabrication--compositional-and-factuality-hallucination--modal-polarization--2611-26972",
+      "paper_url": "https://arxiv.org/abs/2611.26972",
+      "arxiv_id": "2611.26972",
+      "date": "11/2026",
+      "year": 2026,
+      "training_free": null,
+      "resources": {
+        "project": null,
+        "code": null,
         "dataset": null,
         "leaderboard": null
       }

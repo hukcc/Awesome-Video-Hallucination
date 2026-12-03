@@ -2113,6 +2113,134 @@
           "Grounding"
         ]
       }
+    },
+    {
+      "entry_id": "mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728",
+      "paper_key": "2611.04728",
+      "recommendation": "retain",
+      "status": "reviewed",
+      "source_url": "https://arxiv.org/pdf/2611.04728v1",
+      "source_sha256": "876b6b9bcbadb8180deee67d10befebdb37dc5926f3224aa97c2d8995a1b9964",
+      "source_format": "pdf",
+      "reviewed_on": "2026-12-02",
+      "inspected_sections": "Abstract; Introduction; Sections 4.1-4.4 and 5.1-5.2",
+      "intervention": "Frame Distinctiveness Analysis weights salient frames; Temporal Delta Subspace decomposes hidden states into temporal, prior, and residual components and analytically rescales them in one forward pass.",
+      "evaluation": "VidHalluc temporal/scene-transition QA, EventHallusion, and general VideoMMMU evaluation across several VideoLLM backbones. These task accuracies do not establish a universal free-form hallucination rate.",
+      "rationale": "Explicitly targets temporal hallucination and tests dedicated video-hallucination benchmarks. The intervention learns no parameters. Event Misordering is its primary placement, not exclusive coverage.",
+      "training_free": true,
+      "listed_name": "SPOD",
+      "original_entry": {
+        "title": "SPOD: Recovering Suppressed Temporal Evidence in Video-LLMs via Single-Pass Orthogonal Decomposition",
+        "type": "mitigation",
+        "category": "Spatiotemporal Dynamics",
+        "mechanism": "Dynamic Distortion",
+        "subtype": "Event Misordering",
+        "name": "SPOD",
+        "description": "Reweights temporal and prior hidden-state components using frame distinctiveness and inter-frame differences to mitigate temporal hallucinations without training.",
+        "venue": "ACM MM 2026",
+        "id": "mitigation--spatiotemporal-dynamics--event-misordering--spod--2611-04728",
+        "paper_url": "https://arxiv.org/abs/2611.04728",
+        "arxiv_id": "2611.04728",
+        "date": "11/2026",
+        "year": 2026,
+        "training_free": "✔︎",
+        "resources": {
+          "project": null,
+          "code": "https://github.com/VioAgnes/SPOD",
+          "dataset": null,
+          "leaderboard": null
+        },
+        "routes": [
+          "Decoding",
+          "Grounding"
+        ]
+      }
+    },
+    {
+      "entry_id": "mitigation--audio-visual-conflict--action-attribution--soda--2611-36990",
+      "paper_key": "2611.36990",
+      "recommendation": "retain",
+      "status": "reviewed",
+      "source_url": "https://arxiv.org/pdf/2611.36990v1",
+      "source_sha256": "1309de4952841321e75b08fe9513171990fc6776ecaaf8e28e2f436c42a7cc56",
+      "source_format": "pdf",
+      "reviewed_on": "2026-12-02",
+      "inspected_sections": "Abstract; Introduction; Sections 3.1-3.3 and 4.1-4.3",
+      "intervention": "A caption QA stream verifies drafted claims; a video QA stream finds omissions. A higher-input-budget teacher rewrites captions, and token-level KL distillation updates student language-backbone LoRA parameters.",
+      "evaluation": "VideoHallucer paired accuracy improves from 44.8 to 51.5. VCapsBench-Omni reports separate accuracy, coverage, and inconsistency; inconsistency rises from 29.7 to 30.3, so caption hallucination does not improve uniformly.",
+      "rationale": "Dedicated factual-claim verification and hallucination mitigation qualify the method despite its broader caption-fidelity objective. Omission and factuality are distinct, and the new general caption benchmark is not admitted. Frozen audiovisual encoders do not make language-backbone LoRA training-free.",
+      "training_free": false,
+      "listed_name": "SODA",
+      "original_entry": {
+        "title": "Self-Supervised On-Policy Distillation for Omni-Modal Video Captioning",
+        "type": "mitigation",
+        "category": "Audio-Visual Conflict",
+        "mechanism": "Content Fabrication",
+        "subtype": "Action Attribution",
+        "name": "SODA",
+        "description": "Audits caption claims and omitted audiovisual content through dual QA streams, then distills revised teacher captions into a trained student.",
+        "venue": "EMNLP 2026",
+        "id": "mitigation--audio-visual-conflict--action-attribution--soda--2611-36990",
+        "paper_url": "https://arxiv.org/abs/2611.36990",
+        "arxiv_id": "2611.36990",
+        "date": "11/2026",
+        "year": 2026,
+        "training_free": "✘",
+        "resources": {
+          "project": null,
+          "code": "https://github.com/Tencent-Hunyuan/SODA",
+          "dataset": null,
+          "leaderboard": null
+        },
+        "routes": [
+          "Training",
+          "Verification"
+        ]
+      }
+    },
+    {
+      "entry_id": "mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267",
+      "paper_key": "2611.24267",
+      "recommendation": "retain",
+      "status": "reviewed",
+      "source_url": "https://arxiv.org/pdf/2611.24267v2",
+      "source_sha256": "b0316afdf18faef21816be138bb5123e3790f2f77b8fab11c8bf7e703c0180a4",
+      "source_format": "pdf",
+      "reviewed_on": "2026-12-02",
+      "inspected_sections": "Abstract; Introduction; Sections 4.2-4.4 and 5.1-5.4; Appendix A (Table 5) and B.5-B.6 (Tables 8-9)",
+      "intervention": "A shared-weight verifier inspects historical clips in a separate context and returns Found/None evidence cards. Evidence gating and stream-decoupled attention prevent unsupported history from contaminating recent-frame reasoning. SFT and TUPO reinforcement learning train LoRA parameters and tool routing.",
+      "evaluation": "OVO-Bench HLD measures false-premise rejection, with evidence-gating/attention ablations and verifier diagnostics (185/186 negatives rejected). Broader OVO-Bench, StreamingBench, and Video-Holmes accuracies are not hallucination incidence rates.",
+      "rationale": "The overall objective is efficient streaming understanding, but the explicitly designed false-premise verifier and evidence gate are dedicated factuality interventions with targeted HLD controls. Retain this supported component, not a claim that all routing gains mitigate hallucination. Version 2 revises the evaluation; use its PDF, not older abstract-level performance figures.",
+      "training_free": false,
+      "listed_name": "ActiveForager",
+      "original_entry": {
+        "title": "Look Closer, Look Back, or Wait for Agentic Streaming Video Understanding",
+        "type": "mitigation",
+        "category": "Context-Driven Fabrication",
+        "mechanism": "Content Fabrication",
+        "subtype": "Scene-Event Hallucination",
+        "name": "ActiveForager",
+        "description": "Verifies retrieved history in isolation and gates unsupported evidence with decoupled attention to curb false-premise hallucinations in trained streaming agents.",
+        "venue": "arXiv 2026",
+        "id": "mitigation--context-driven-fabrication--scene-event-hallucination--activeforager--2611-24267",
+        "paper_url": "https://arxiv.org/abs/2611.24267",
+        "arxiv_id": "2611.24267",
+        "date": "11/2026",
+        "year": 2026,
+        "training_free": "✘",
+        "resources": {
+          "project": null,
+          "code": "https://github.com/TiezMind/ActiveForager",
+          "dataset": null,
+          "leaderboard": null
+        },
+        "routes": [
+          "Training",
+          "Grounding",
+          "Verification"
+        ]
+      }
     }
-  ]
+  ],
+  "updated_on": "2026-12-02"
 }

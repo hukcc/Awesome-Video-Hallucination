@@ -2426,6 +2426,122 @@
         "reviewed_on": "2026-10-01",
         "decision": "retain"
       }
+    },
+    "2611.04728": {
+      "summary": "Recovers temporal evidence through single-pass hidden-state decomposition and reweighting, targeting event-order and scene-transition hallucinations without learning additional parameters.",
+      "tasks": [
+        "Video QA",
+        "Video Reasoning"
+      ],
+      "source_url": "https://arxiv.org/pdf/2611.04728v1",
+      "evidence": "Abstract; Introduction; Sections 4.1-4.4 and 5.1-5.2",
+      "reviewed_on": "2026-12-02",
+      "published_on": "2026-11-03",
+      "authors": [
+        "Yangguang Lin",
+        "Quan Fang",
+        "Xiaoyan Liu",
+        "Zefan Xu"
+      ],
+      "added": null,
+      "scope_review": {
+        "scope": "direct",
+        "reason": "Explicitly targets temporal hallucination and tests dedicated video-hallucination benchmarks. The intervention learns no parameters. Event Misordering is its primary placement, not exclusive coverage.",
+        "source_url": "https://arxiv.org/pdf/2611.04728v1",
+        "evidence": "Abstract; Introduction; Sections 4.1-4.4 and 5.1-5.2",
+        "reviewed_on": "2026-12-02",
+        "decision": "retain"
+      }
+    },
+    "2611.36990": {
+      "summary": "Uses dual-stream factuality and omission audits to revise audiovisual captions, then trains the language backbone with on-policy distillation and LoRA.",
+      "tasks": [
+        "Video Captioning",
+        "Audio-Visual Understanding",
+        "Video QA"
+      ],
+      "source_url": "https://arxiv.org/pdf/2611.36990v1",
+      "evidence": "Abstract; Introduction; Sections 3.1-3.3 and 4.1-4.3",
+      "reviewed_on": "2026-12-02",
+      "published_on": "2026-11-27",
+      "authors": [
+        "Zinuo Li",
+        "Yongxin Guo",
+        "Xin Li",
+        "Hao Tan",
+        "Zhao Zhong",
+        "Liefeng Bo",
+        "Mohammed Bennamoun",
+        "Farid Boussaid",
+        "Qiuhong Ke"
+      ],
+      "added": null,
+      "scope_review": {
+        "scope": "direct",
+        "reason": "Dedicated factual-claim verification and hallucination mitigation qualify the method despite its broader caption-fidelity objective. Omission and factuality are distinct, and the new general caption benchmark is not admitted. Frozen audiovisual encoders do not make language-backbone LoRA training-free.",
+        "source_url": "https://arxiv.org/pdf/2611.36990v1",
+        "evidence": "Abstract; Introduction; Sections 3.1-3.3 and 4.1-4.3",
+        "reviewed_on": "2026-12-02",
+        "decision": "retain"
+      }
+    },
+    "2611.24267": {
+      "summary": "Trains a streaming agent to zoom, recall, or wait, using isolated history verification and attention masking to reject unsupported retrieved evidence.",
+      "tasks": [
+        "Video QA",
+        "Temporal Grounding",
+        "Hallucination Detection"
+      ],
+      "source_url": "https://arxiv.org/pdf/2611.24267v2",
+      "evidence": "Abstract; Introduction; Sections 4.2-4.4 and 5.1-5.4; Appendix A (Table 5) and B.5-B.6 (Tables 8-9)",
+      "reviewed_on": "2026-12-02",
+      "published_on": "2026-11-18",
+      "authors": [
+        "Pengyu Li",
+        "Zhitao Gao",
+        "Lingling Zhang",
+        "Wenxuan Huang",
+        "YiCheng Xiao",
+        "Chen Zheng",
+        "Jun Liu"
+      ],
+      "added": null,
+      "scope_review": {
+        "scope": "broader",
+        "reason": "The overall objective is efficient streaming understanding, but the explicitly designed false-premise verifier and evidence gate are dedicated factuality interventions with targeted HLD controls. Retain this supported component, not a claim that all routing gains mitigate hallucination. Version 2 revises the evaluation; use its PDF, not older abstract-level performance figures.",
+        "source_url": "https://arxiv.org/pdf/2611.24267v2",
+        "evidence": "Abstract; Introduction; Sections 4.2-4.4 and 5.1-5.4; Appendix A (Table 5) and B.5-B.6 (Tables 8-9)",
+        "reviewed_on": "2026-12-02",
+        "decision": "retain"
+      }
+    },
+    "2611.26972": {
+      "summary": "Analyzes cognitive and perceptual inertia in counterintuitive video questions, showing how existing hallucination interventions shift the trade-off between visual evidence and instructed commonsense.",
+      "tasks": [
+        "Video QA",
+        "Video Reasoning"
+      ],
+      "source_url": "https://arxiv.org/html/2611.26972v1",
+      "evidence": "Abstract; Introduction; Sections 3.1-3.4, 4.1-4.2, and 5.1-5.4",
+      "reviewed_on": "2026-12-02",
+      "published_on": "2026-11-20",
+      "authors": [
+        "Yao Tong",
+        "Jiaxin Qi",
+        "Yan Cui",
+        "Jinli Ou",
+        "Yuhua Zheng",
+        "Jianqiang Huang"
+      ],
+      "added": null,
+      "scope_review": {
+        "scope": "broader",
+        "reason": "Retained as analysis of hallucination-intervention trade-offs. TheaterBench mixes perception, instructed commonsense, and joint reasoning; perceptual inertia can be instruction failure rather than an unsupported visual claim. MCS, MFS, and MPI are not pure hallucination rates. No standalone hallucination benchmark or new mitigation method is claimed.",
+        "source_url": "https://arxiv.org/html/2611.26972v1",
+        "evidence": "Abstract; Introduction; Sections 3.1-3.4, 4.1-4.2, and 5.1-5.4",
+        "reviewed_on": "2026-12-02",
+        "decision": "retain"
+      }
     }
   }
 }

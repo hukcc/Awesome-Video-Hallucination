@@ -1742,5 +1742,78 @@
         "decision": "retain"
       }
     }
-  }
+  },
+  "candidate_reviews": [
+    {
+      "name": "TheaterBench",
+      "arxiv_id": "2611.26972",
+      "source_url": "https://arxiv.org/html/2611.26972v1",
+      "reviewed_on": "2026-12-02",
+      "decision": "analysis_only",
+      "inspected_sections": "Abstract; Introduction; Sections 3.1-3.4, 4.1-4.2, and 5.1-5.4",
+      "protocol": "984 counterintuitive videos with perception, cognition, and joint multiple-choice tasks; task accuracies plus MCS, MFS, and MPI.",
+      "rationale": "The whole benchmark measures bidirectional modal polarization, including obeying instructions to ignore video and answer commonsense. Retain the intervention-trade-off analysis only; do not invent a hallucination-only subset."
+    },
+    {
+      "name": "DashBench",
+      "arxiv_id": "2611.16767",
+      "source_url": "https://arxiv.org/html/2611.16767v1",
+      "reviewed_on": "2026-12-02",
+      "decision": "not_admitted",
+      "inspected_sections": "Abstract; Introduction; Sections 3, 4.1.1, 4.1.3, and 4.2.2; Appendices D, E, and G",
+      "protocol": "1,719 driving clips across 88 corner-case categories; semantic agreement with descriptions and binary event detection. Mitigation comparisons use agreement scores; hallucinated agents/actions also appear in qualitative examples.",
+      "rationale": "The core target is understanding driving corner cases. General agreement accuracy and qualitative hallucination examples do not establish a dedicated hallucination benchmark, and no new named mitigation is introduced."
+    },
+    {
+      "name": "VCapsBench-Omni",
+      "arxiv_id": "2611.36990",
+      "source_url": "https://arxiv.org/html/2611.36990v1",
+      "reviewed_on": "2026-12-02",
+      "decision": "not_admitted",
+      "inspected_sections": "Abstract; Introduction; Sections 4.1-4.3",
+      "protocol": "General audiovisual caption evaluation using separate accuracy, coverage, and inconsistency rates.",
+      "rationale": "An inconsistency metric is real but does not make the broad captioning suite a dedicated hallucination benchmark. SODA is independently admitted as a factuality intervention."
+    },
+    {
+      "name": "WM-TRUST",
+      "arxiv_id": "2612.00270",
+      "source_url": "https://arxiv.org/html/2612.00270v1",
+      "reviewed_on": "2026-12-02",
+      "decision": "not_admitted",
+      "inspected_sections": "Abstract; Introduction (Figures 1-2 and Table 1)",
+      "protocol": "Audits eight trust dimensions of video-generative and causal world models; generated scene consistency and intervention dynamics, rather than language claims about input video.",
+      "rationale": "Different output modality and research target: hallucination denotes fabricated generated objects or physical changes, not VideoLLM answer factuality."
+    },
+    {
+      "name": "Video-PiD / GenRender-300 evaluation",
+      "arxiv_id": "2612.01206",
+      "source_url": "https://arxiv.org/html/2612.01206v1",
+      "reviewed_on": "2026-12-02",
+      "decision": "not_admitted",
+      "inspected_sections": "Abstract; Introduction",
+      "protocol": "Perceptual quality, temporal coherence, latency, and memory of latent-to-RGB video rendering.",
+      "rationale": "Video rendering artifacts are outside the input-video language-hallucination collection."
+    },
+    {
+      "name": "CineAct multi-space benchmark",
+      "arxiv_id": "2611.30613",
+      "source_url": "https://arxiv.org/html/2611.30613v2",
+      "reviewed_on": "2026-12-02",
+      "decision": "not_admitted",
+      "inspected_sections": "Abstract; Introduction",
+      "protocol": "Long-horizon generated step execution and branching admissibility, with automated and human consistency scoring.",
+      "rationale": "Evaluates generated interactive worlds and persistent action consequences, not claims in VideoLLM answers."
+    },
+    {
+      "name": "Découpage cinematic benchmark",
+      "arxiv_id": "2611.18866",
+      "source_url": "https://arxiv.org/html/2611.18866v1",
+      "reviewed_on": "2026-12-02",
+      "decision": "not_admitted",
+      "inspected_sections": "Abstract; Introduction",
+      "protocol": "Generated multi-shot audiovisual timing, silence preservation, and visibility-aware lip synchronization.",
+      "rationale": "Hallucinated speech and listener motion are synthesis errors; this does not evaluate unsupported language responses about input video."
+    }
+  ],
+  "updated_on": "2026-12-02"
 }

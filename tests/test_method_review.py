@@ -34,7 +34,7 @@ class MethodReviewTests(unittest.TestCase):
         self.assertEqual(methods, {r['entry_id'] for r in self.records})
         self.assertEqual(len(self.records), len(methods))
         self.assertEqual(Counter(r['recommendation'] for r in self.records),
-                         dict(retain=38, correct=1, move_to_related=11, retain_survey=3))
+                         dict(retain=41, correct=1, move_to_related=11, retain_survey=3))
         for record in self.records:
             expected = 'pending-manual-review' if record['recommendation'] == 'move_to_related' else 'reviewed'
             self.assertEqual(record['status'], expected)
@@ -49,7 +49,7 @@ class MethodReviewTests(unittest.TestCase):
             entry = self.entries[record['entry_id']]
             self.assertEqual(record['training_free'], entry['training_free'] == '\u2714\ufe0e')
             if entry['arxiv_id']:
-                self.assertRegex(record['source_url'], rf'/html/{entry["arxiv_id"]}v\d+$')
+                self.assertRegex(record['source_url'], rf'/(?:html|pdf)/{entry["arxiv_id"]}v\d+$')
             else:
                 self.assertEqual(record['source_url'], 'https://www.ijcai.org/proceedings/2025/1019.pdf')
             detail = self.metadata['papers'][record['paper_key']]
@@ -80,7 +80,7 @@ class MethodReviewTests(unittest.TestCase):
 
     def test_remote_audit_includes_method_evidence_without_metadata_dependency(self):
         urls = collect_urls({'entries': []}, {'papers': {}}, '', method_review=self.audit)
-        self.assertEqual(len(urls), 53)
+        self.assertEqual(len(urls), 56)
         for record in self.records:
             self.assertIn(f'{record["listed_name"]}: method evidence', urls[record['source_url']])
 

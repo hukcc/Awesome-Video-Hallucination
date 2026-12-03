@@ -16,7 +16,8 @@ def render(audit):
     pending = counts['move_to_related']
     retained = counts['retain'] + counts['correct'] + counts['retain_survey']
     lines = ['# Method Scope Audit', '',
-             f'Reviewed **{audit["reviewed_on"]}**. All **{len(audit["records"])} method contributions** received '
+             f'Initial review **{audit["reviewed_on"]}**; register updated **{audit.get("updated_on", audit["reviewed_on"])}**. '
+             f'All **{len(audit["records"])} method contributions** received '
              'official abstract, introduction, and relevant method/evaluation review. Sources are pinned arXiv versions '
              'or the official IJCAI PDF. This is a relevance, intervention, and evaluation-evidence audit, '
              'not experimental replication or a claim that every appendix was read.', '',
@@ -93,6 +94,8 @@ def render(audit):
                       f'- **Evaluation:** {record["evaluation"]}',
                       f'- **Assessment:** {record["rationale"]}',
                       f'- **Inspected:** [{record["inspected_sections"]}]({record["source_url"]}).', '']
+            if record.get('reviewed_on'):
+                lines += [f'- **Review date:** {record["reviewed_on"]}.', '']
             if record.get('preservation_source'):
                 lines += [f'- **Retention:** [{record["preservation_reason"]}]({record["preservation_source"]}).', '']
             if recommendation == 'move_to_related':
